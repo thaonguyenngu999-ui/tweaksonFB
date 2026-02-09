@@ -1,0 +1,50 @@
+#!/bin/sh
+set -e
+
+if [ -f /usr/local/bin/sonfbctl ]; then
+	chown root:wheel /usr/local/bin/sonfbctl
+	chmod 4755 /usr/local/bin/sonfbctl
+fi
+
+if [ -d /var/jb ]; then
+	if [ -f /var/jb/usr/local/bin/sonfbctl ]; then
+		chown root:wheel /var/jb/usr/local/bin/sonfbctl
+		chmod 4755 /var/jb/usr/local/bin/sonfbctl
+	fi
+
+	if [ -d /var/jb/Library/MobileSubstrate/DynamicLibraries ]; then
+		if [ -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.dylib ]; then
+			cp -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.dylib /var/jb/Library/MobileSubstrate/DynamicLibraries/
+		fi
+		if [ -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.plist ]; then
+			cp -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.plist /var/jb/Library/MobileSubstrate/DynamicLibraries/
+		fi
+		if [ -f /var/jb/Library/MobileSubstrate/DynamicLibraries/SonFBTweak.dylib ]; then
+			chown root:wheel /var/jb/Library/MobileSubstrate/DynamicLibraries/SonFBTweak.dylib
+			chmod 755 /var/jb/Library/MobileSubstrate/DynamicLibraries/SonFBTweak.dylib
+		fi
+		if [ -f /var/jb/Library/MobileSubstrate/DynamicLibraries/SonFBTweak.plist ]; then
+			chown root:wheel /var/jb/Library/MobileSubstrate/DynamicLibraries/SonFBTweak.plist
+			chmod 644 /var/jb/Library/MobileSubstrate/DynamicLibraries/SonFBTweak.plist
+		fi
+	fi
+
+	if [ -d /var/jb/usr/lib/TweakInject ]; then
+		if [ -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.dylib ]; then
+			cp -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.dylib /var/jb/usr/lib/TweakInject/SonFBTweak.dylib
+		fi
+		if [ -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.plist ]; then
+			cp -f /Library/MobileSubstrate/DynamicLibraries/SonFBTweak.plist /var/jb/usr/lib/TweakInject/SonFBTweak.plist
+		fi
+		if [ -f /var/jb/usr/lib/TweakInject/SonFBTweak.dylib ]; then
+			chown root:wheel /var/jb/usr/lib/TweakInject/SonFBTweak.dylib
+			chmod 755 /var/jb/usr/lib/TweakInject/SonFBTweak.dylib
+		fi
+		if [ -f /var/jb/usr/lib/TweakInject/SonFBTweak.plist ]; then
+			chown root:wheel /var/jb/usr/lib/TweakInject/SonFBTweak.plist
+			chmod 644 /var/jb/usr/lib/TweakInject/SonFBTweak.plist
+		fi
+	fi
+fi
+
+exit 0

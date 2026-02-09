@@ -1,0 +1,8 @@
+Package: com.khumlong.sonfb
+Name: SonFB
+Version: 0.0.1
+Architecture: iphoneos-arm
+Description: An awesome application!
+Maintainer: khumlong
+Author: khumlong
+Section: Utilities
